@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-631-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco6310",
+  "ontologySha256": "1397c0c204d38b19aefae56a6e16ad303c49b0aacac18f0ccf7e7408c11d424a",
+  "ontologyMetadataSha256": "f2b8a55cad94657a71abc384cfe6a9dad57227d251be767c8b9e89397f124700",
+  "sdkTreeSha256": "7b59c5cc9c050b5827de27291bc757b5d6038efc4b6e2765de45aa3e1ff98190",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2fcdce7e5f7488f505dca4c2237bc4586051cbf974c341dd8dc2e1aec5f49587"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b358a629791bac2d21f9ce5af5d74f3105199325e3bd47bbfdb9faeb5dd5d232"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "26b9bd94333695253434378d6172785f26a7a0636d79b91a8071745518adede9"
+    },
+    {
+      "path": "sdk/ontology/actions/appendAuditLedger.ts",
+      "sha256": "6e097d78401dd78a5e0177d3fd7ff5495f5e6d71af0476534ffea2221d86acd8"
+    },
+    {
+      "path": "sdk/ontology/actions/coordinateSupplyEntry.ts",
+      "sha256": "200a75929401888f292a806479cb13c62e9df8150ce56503002dee953a3e66fd"
+    },
+    {
+      "path": "sdk/ontology/actions/logHouseholdLabor.ts",
+      "sha256": "491e9fed7840881420445cccd9da72715fcb812c82cbe6b097f3fe0d85aebab7"
+    },
+    {
+      "path": "sdk/ontology/actions/recordCropPlot.ts",
+      "sha256": "b2aa94c4c4dc7d49a6142c462b090f8a826597a1eef0196783c8eaa7d3b9cd82"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFarmingHousehold.ts",
+      "sha256": "90919e928483dc18f73ba19d10510ae8213d3713018806ac8528f8cf769b4242"
+    },
+    {
+      "path": "sdk/ontology/actions/submitGovernorDecision.ts",
+      "sha256": "80cccddcec0a9a901b5f541f540bd0ca47a0546ca35692b1a32e0e59205725a2"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2dc5b146ed5e2c6bb27a1609924f0799c176a2a2109dd888852dc89f51b0af6a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "41402b158776b7ab3138c7c9e789a9f01cf697ccaa60f68d503f6ad3cb890b8c"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "91070fa60652bc3aa573278088c5dc3e52b87cdde79615625985983bd59b0313"
+    },
+    {
+      "path": "sdk/ontology/objects/CropPlotRecord.ts",
+      "sha256": "1c3baaf7c64b8802f06225d97a570348c79ef3d24890f46ba0ba09a789786fcb"
+    },
+    {
+      "path": "sdk/ontology/objects/FarmingHousehold.ts",
+      "sha256": "aee2601898e1c111b0d937b548a82e75629be6c013e51f3b510e0c96c83fc085"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecisionRecord.ts",
+      "sha256": "cf176c81162d2cd1c39ec8944c8c248d46673a97d500699531ff1c77e07afaaf"
+    },
+    {
+      "path": "sdk/ontology/objects/HouseholdLaborLog.ts",
+      "sha256": "88eefd3d4c87edf38aeaf92184b0637c671189006f4d5d8d13f22647ee6eed93"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyCoordinationEntry.ts",
+      "sha256": "bae73dd36a19bb673451f991751e73d3d48122f143b685d7fff65bab9bf673f0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
