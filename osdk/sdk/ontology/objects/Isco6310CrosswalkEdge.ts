@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { FarmingHousehold } from './FarmingHousehold.js';
-import type { GovernorDecisionRecord } from './GovernorDecisionRecord.js';
+import type { Isco6310ConceptNode } from './Isco6310ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,35 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SupplyCoordinationEntry {
+export namespace Isco6310CrosswalkEdge {
   export type PropertyKeys =
-    | 'coordinationDate'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionRecordId'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'householdId'
-    | 'isApproved'
-    | 'quantity'
-    | 'sourceDescription'
-    | 'supplyEntryId'
-    | 'supplyType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly coordinatingHousehold: $SingleLinkAccessor<FarmingHousehold>;
-    readonly reviewingGovernor: $SingleLinkAccessor<GovernorDecisionRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco6310ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CoordinationDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly coordinationDate: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,9 +58,9 @@ export namespace SupplyCoordinationEntry {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionRecordId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionRecordId: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +82,33 @@ export namespace SupplyCoordinationEntry {
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdId'
+     *   display name: 'MappingRelation'
      */
-    readonly householdId: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Quantity'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly quantity: $PropType['double'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceDescription'
+     *   display name: 'TargetConceptCode'
      */
-    readonly sourceDescription: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SupplyEntryId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly supplyEntryId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'SupplyType'
-     */
-    readonly supplyType: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +124,35 @@ export namespace SupplyCoordinationEntry {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SupplyCoordinationEntry, SupplyCoordinationEntry.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6310CrosswalkEdge, Isco6310CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyCoordinationEntry.Props = keyof SupplyCoordinationEntry.Props,
-  > = $Osdk.Instance<SupplyCoordinationEntry, OPTIONS, K>;
+    K extends keyof Isco6310CrosswalkEdge.Props = keyof Isco6310CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco6310CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SupplyCoordinationEntry.Props = keyof SupplyCoordinationEntry.Props,
+    K extends keyof Isco6310CrosswalkEdge.Props = keyof Isco6310CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SupplyCoordinationEntry extends $ObjectTypeDefinition {
+export interface Isco6310CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SupplyCoordinationEntry';
-  primaryKeyApiName: 'supplyEntryId';
+  apiName: 'Isco6310CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SupplyCoordinationEntry.ObjectSet;
-    props: SupplyCoordinationEntry.Props;
-    linksType: SupplyCoordinationEntry.Links;
-    strictProps: SupplyCoordinationEntry.StrictProps;
-    requiredProps: 'supplyEntryId';
-    apiName: 'SupplyCoordinationEntry';
-    description: 'A record of supply procurement, distribution, or coordination activities for a farming household.';
-    displayName: 'Supply Coordination Entry';
+    objectSet: Isco6310CrosswalkEdge.ObjectSet;
+    props: Isco6310CrosswalkEdge.Props;
+    linksType: Isco6310CrosswalkEdge.Links;
+    strictProps: Isco6310CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco6310CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-6310 concepts to external registries.';
+    displayName: 'ISCO-6310 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,25 +160,30 @@ export interface SupplyCoordinationEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      coordinatingHousehold: $ObjectMetadata.Link<FarmingHousehold, false>;
-      reviewingGovernor: $ObjectMetadata.Link<GovernorDecisionRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco6310ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'supplyEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CoordinationDate'
+       *   display name: 'CanonicalTargetId'
        */
-      coordinationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,9 +193,9 @@ export interface SupplyCoordinationEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionRecordId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionRecordId: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +217,33 @@ export interface SupplyCoordinationEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdId'
+       *   display name: 'MappingRelation'
        */
-      householdId: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Quantity'
+       *   display name: 'RepositoryAnchorId'
        */
-      quantity: $PropertyDef<'double', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceDescription'
+       *   display name: 'TargetConceptCode'
        */
-      sourceDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SupplyEntryId'
+       *   display name: 'TargetSchemeCode'
        */
-      supplyEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SupplyType'
-       */
-      supplyType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +257,21 @@ export interface SupplyCoordinationEntry extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SupplyCoordinationEntry';
+    rid: 'ri.Isco6310CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'supplyEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SupplyCoordinationEntry = {
+export const Isco6310CrosswalkEdge = {
   type: 'object',
-  apiName: 'SupplyCoordinationEntry',
+  apiName: 'Isco6310CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'supplyEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SupplyCoordinationEntry',
+    rid: 'ri.Isco6310CrosswalkEdge',
   },
-} satisfies SupplyCoordinationEntry & { internalDoNotUseMetadata: { rid: string } } as SupplyCoordinationEntry;
+} satisfies Isco6310CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco6310CrosswalkEdge;

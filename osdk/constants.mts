@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-6310" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-631-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.subsistencefarmhouseholdcoordination" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco6310" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco6310" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Subsistence Crop Farming Household Coordination" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISCO-08 6310 subsistence crop farming households, modelling household labor, plot records, supply coordination, and governor-gated actor decisions under the itonami actor pattern." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/subsistence-farm-household-coordination-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-6310 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-6310: cloud-itonami-isco-6310" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco6310ToRepositoryAnchor",
+    "fromObject": "Isco6310SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco6310ToCanonicalParent",
+    "fromObject": "Isco6310SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-6310-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "FarmingHousehold": "householdId",
-  "CropPlotRecord": "plotRecordId",
-  "HouseholdLaborLog": "laborLogId",
-  "SupplyCoordinationEntry": "supplyEntryId",
-  "GovernorDecisionRecord": "decisionRecordId",
-  "AuditLedgerEntry": "auditEntryId"
+  "Isco6310SchemeEntry": "schemeEntryId",
+  "Isco6310ConceptNode": "conceptNodeId",
+  "Isco6310CrosswalkEdge": "crosswalkEdgeId",
+  "Isco6310Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-farming-household": {
-    "objectType": "FarmingHousehold",
-    "primaryKey": "householdId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco6310SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "record-crop-plot": {
-    "objectType": "CropPlotRecord",
-    "primaryKey": "plotRecordId"
+  "register-concept-node": {
+    "objectType": "Isco6310ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "log-household-labor": {
-    "objectType": "HouseholdLaborLog",
-    "primaryKey": "laborLogId"
-  },
-  "coordinate-supply-entry": {
-    "objectType": "SupplyCoordinationEntry",
-    "primaryKey": "supplyEntryId"
-  },
-  "submit-governor-decision": {
-    "objectType": "GovernorDecisionRecord",
-    "primaryKey": "decisionRecordId"
-  },
-  "append-audit-ledger": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "auditEntryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco6310CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

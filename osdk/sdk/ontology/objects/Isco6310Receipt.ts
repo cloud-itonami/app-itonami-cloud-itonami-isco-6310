@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CropPlotRecord } from './CropPlotRecord.js';
-import type { HouseholdLaborLog } from './HouseholdLaborLog.js';
-import type { SupplyCoordinationEntry } from './SupplyCoordinationEntry.js';
+import type { Isco6310SchemeEntry } from './Isco6310SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace FarmingHousehold {
+export namespace Isco6310Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
-    | 'foodSecurityLevel'
     | 'governanceStatus'
-    | 'householdId'
-    | 'householdName'
-    | 'populationSize'
-    | 'regionCode'
-    | 'registrationTimestamp'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly laborLogs: HouseholdLaborLog.ObjectSet;
-    readonly ownedPlots: CropPlotRecord.ObjectSet;
-    readonly supplyEntries: SupplyCoordinationEntry.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco6310SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -60,45 +64,45 @@ export namespace FarmingHousehold {
     /**
      *   property status: active
      *
-     *   display name: 'FoodSecurityLevel'
-     */
-    readonly foodSecurityLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly householdId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'HouseholdName'
+     *   display name: 'ReceiptId'
      */
-    readonly householdName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'PopulationSize'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly populationSize: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegionCode'
+     *   display name: 'RootCid'
      */
-    readonly regionCode: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationTimestamp'
+     *   display name: 'SchemeEntryId'
      */
-    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -111,38 +115,44 @@ export namespace FarmingHousehold {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<FarmingHousehold, FarmingHousehold.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco6310Receipt, Isco6310Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmingHousehold.Props = keyof FarmingHousehold.Props,
-  > = $Osdk.Instance<FarmingHousehold, OPTIONS, K>;
+    K extends keyof Isco6310Receipt.Props = keyof Isco6310Receipt.Props,
+  > = $Osdk.Instance<Isco6310Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof FarmingHousehold.Props = keyof FarmingHousehold.Props,
+    K extends keyof Isco6310Receipt.Props = keyof Isco6310Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface FarmingHousehold extends $ObjectTypeDefinition {
+export interface Isco6310Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'FarmingHousehold';
-  primaryKeyApiName: 'householdId';
+  apiName: 'Isco6310Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: FarmingHousehold.ObjectSet;
-    props: FarmingHousehold.Props;
-    linksType: FarmingHousehold.Links;
-    strictProps: FarmingHousehold.StrictProps;
-    requiredProps: 'householdId';
-    apiName: 'FarmingHousehold';
-    description: 'A subsistence-farming household unit that owns and operates crop plots, labor records, and supply coordination under the governor-gated actor.';
-    displayName: 'Farming Household';
+    objectSet: Isco6310Receipt.ObjectSet;
+    props: Isco6310Receipt.Props;
+    linksType: Isco6310Receipt.Links;
+    strictProps: Isco6310Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco6310Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-6310.';
+    displayName: 'ISCO-6310 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,20 +160,24 @@ export interface FarmingHousehold extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      laborLogs: $ObjectMetadata.Link<HouseholdLaborLog, true>;
-      ownedPlots: $ObjectMetadata.Link<CropPlotRecord, true>;
-      supplyEntries: $ObjectMetadata.Link<SupplyCoordinationEntry, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco6310SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'householdId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -185,45 +199,45 @@ export interface FarmingHousehold extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FoodSecurityLevel'
-       */
-      foodSecurityLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdId'
+       *   display name: 'OntologyVerificationState'
        */
-      householdId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'HouseholdName'
+       *   display name: 'ReceiptId'
        */
-      householdName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PopulationSize'
+       *   display name: 'RepositoryAnchorId'
        */
-      populationSize: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegionCode'
+       *   display name: 'RootCid'
        */
-      regionCode: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationTimestamp'
+       *   display name: 'SchemeEntryId'
        */
-      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,22 +250,28 @@ export interface FarmingHousehold extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.FarmingHousehold';
+    rid: 'ri.Isco6310Receipt';
     status: 'ACTIVE';
-    titleProperty: 'householdId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const FarmingHousehold = {
+export const Isco6310Receipt = {
   type: 'object',
-  apiName: 'FarmingHousehold',
+  apiName: 'Isco6310Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'householdId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.FarmingHousehold',
+    rid: 'ri.Isco6310Receipt',
   },
-} satisfies FarmingHousehold & { internalDoNotUseMetadata: { rid: string } } as FarmingHousehold;
+} satisfies Isco6310Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco6310Receipt;
