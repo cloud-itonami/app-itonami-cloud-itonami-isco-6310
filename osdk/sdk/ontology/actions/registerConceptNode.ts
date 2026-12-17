@@ -8,14 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace recordCropPlot {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    areaHectares: {
-      displayName: 'AreaHectares';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,41 +59,35 @@ export namespace recordCropPlot {
       nullable: false;
       type: 'string';
     };
-    householdId: {
-      displayName: 'HouseholdId';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    lastHarvestDate: {
-      displayName: 'LastHarvestDate';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
-    };
-    plotName: {
-      displayName: 'PlotName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    plotRecordId: {
-      displayName: 'PlotRecordId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    primaryCropType: {
-      displayName: 'PrimaryCropType';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    soilQualityScore: {
-      displayName: 'SoilQualityScore';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
-      type: 'double';
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,10 +104,16 @@ export namespace recordCropPlot {
   };
 
   /**
-   * Create or update a crop plot record associated with a farming household.
+   * Deterministically register a ISCO-6310 concept node from the official codebook.
    */
   export interface Params {
-    readonly areaHectares: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,17 +123,15 @@ export namespace recordCropPlot {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly householdId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly lastHarvestDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plotName: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly plotRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly primaryCropType: ActionParam.PrimitiveType<'string'>;
-
-    readonly soilQualityScore?: ActionParam.PrimitiveType<'double'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace recordCropPlot {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Create or update a crop plot record associated with a farming household.
+     * Deterministically register a ISCO-6310 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: recordCropPlot.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<recordCropPlot.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Create or update a crop plot record associated with a farming household.
+ * Deterministically register a ISCO-6310 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} areaHectares
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [householdId]
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastHarvestDate]
- * @param {ActionParam.PrimitiveType<"string">} plotName
- * @param {ActionParam.PrimitiveType<"string">} plotRecordId
- * @param {ActionParam.PrimitiveType<"string">} primaryCropType
- * @param {ActionParam.PrimitiveType<"double">} [soilQualityScore]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface recordCropPlot extends ActionDefinition<recordCropPlot.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'recordCropPlot';
-    description: 'Create or update a crop plot record associated with a farming household.';
-    displayName: 'Record Crop Plot';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-6310 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      CropPlotRecord: {
+      Isco6310ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: recordCropPlot.ParamsDefinition;
-    rid: 'ri.action.record-crop-plot';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'record-crop-plot';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: recordCropPlot.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'recordCropPlot';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'record-crop-plot';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const recordCropPlot: recordCropPlot = {
-  apiName: 'recordCropPlot',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'record-crop-plot',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };
